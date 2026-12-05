@@ -1,0 +1,28 @@
+
+name: Telecom Churn CI/CD
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pandas numpy scikit-learn joblib pytest
+
+      - name: Validate Python files
+        run: python -m compileall .
+
+      - name: Run component tests
+        run: pytest -q
